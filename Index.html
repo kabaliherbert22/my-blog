@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Serene Journal | Modern Minimalist Blog</title>
+  <meta name="description" content="A calm space for stories and ideas. Clean design, thoughtful reading experience.">
+  <!-- Google Fonts + simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* smooth scroll & base */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefcf5;  /* warm off-white */
+      color: #1e2a2e;
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    /* DARK MODE */
+    body.dark {
+      background: #121212;
+      color: #e6edf0;
+    }
+
+    body.dark .card,
+    body.dark .sidebar-card,
+    body.dark .comment-box,
+    body.dark input, 
+    body.dark textarea,
+    body.dark .newsletter-box {
+      background: #1e2a2a;
+      color: #e6edf0;
+      border-color: #2e3b3b;
+    }
+
+    body.dark .nav-links a,
+    body.dark .footer a,
+    body.dark .meta-text,
+    body.dark .post-title a,
+    body.dark .category-tag {
+      color: #cddfe7;
+    }
+
+    body.dark button,
+    body.dark .btn-submit {
+      background: #3a5a5a;
+      color: white;
+    }
+
+    body.dark .border-soft {
+      border-color: #2b3b3b;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    body.dark .navbar {
+      border-bottom-color: #2a3434;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e3e;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #c2a15b;
+    }
+    .dark-toggle {
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: inherit;
+      padding: 8px;
+      border-radius: 40px;
+      transition: background 0.2s;
+    }
+    .dark-toggle:hover {
+      background: rgba(0,0,0,0.05);
+    }
+    /* hero featured */
+    .featured {
+      margin: 48px 0 40px;
+    }
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    body.dark .featured-card {
+      background: #1b2828;
+    }
+    .featured-img {
+      background: #d9cdb3;
+      height: 100%;
+      min-height: 280px;
+      background-image: url('https://picsum.photos/id/104/800/600');
+      background-size: cover;
+      background-position: center;
+    }
+    .featured-content {
+      padding: 36px 32px;
+    }
+    .category-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b48c48;
+      font-weight: 600;
+    }
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+    }
+    .featured-content h2 {
+      font-size: 2.2rem;
+      margin: 16px 0 12px;
+    }
+    .btn-read {
+      display: inline-block;
+      margin-top: 20px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #b48c48;
+      border-bottom: 1.5px solid #e4d5b6;
+      padding-bottom: 4px;
+    }
+    /* recent posts grid */
+    .section-title {
+      font-size: 1.8rem;
+      margin: 48px 0 24px;
+      font-weight: 500;
+    }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 28px rgba(0,0,0,0.06);
+    }
+    .card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+    .card-content {
+      padding: 22px 22px 26px;
+    }
+    .post-meta {
+      font-size: 0.8rem;
+      color: #6f7c7c;
+      margin: 12px 0 10px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .post-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .post-title a {
+      text-decoration: none;
+      color: inherit;
+    }
+    /* categories row */
+    .categories-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0 48px;
+    }
+    .category-tag {
+      background: #f1ede4;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    body.dark .category-tag {
+      background: #273535;
+    }
+    /* layout for blog post page + sidebar */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 48px;
+      margin: 40px 0;
+    }
+    .post-header-image {
+      width: 100%;
+      height: 380px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 32px;
+      margin-bottom: 28px;
+    }
+    .post-full h1 {
+      font-size: 2.8rem;
+      margin: 20px 0 16px;
+    }
+    .author-date {
+      display: flex;
+      gap: 24px;
+      color: #6c7a7a;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #ede9df;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .post-body p {
+      margin-bottom: 1.4rem;
+    }
+    .post-body h3 {
+      margin: 1.8rem 0 1rem;
+      font-weight: 600;
+    }
+    blockquote {
+      border-left: 4px solid #c9ad7a;
+      padding-left: 1.5rem;
+      font-style: italic;
+      margin: 1.8rem 0;
+      color: #4a5b5b;
+    }
+    body.dark blockquote {
+      color: #bac8c8;
+    }
+    /* sidebar */
+    .sidebar-card {
+      background: #ffffffd9;
+      padding: 24px;
+      border-radius: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    body.dark .sidebar-card {
+      background: #1a2626;
+    }
+    .sidebar-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #ddd8cc;
+      border-radius: 60px;
+      background: transparent;
+    }
+    .search-box button {
+      background: #e2d9cc;
+      border: none;
+      border-radius: 40px;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+    .recent-list {
+      list-style: none;
+    }
+    .recent-list li {
+      margin-bottom: 14px;
+      border-bottom: 1px dotted #e2dbcf;
+      padding-bottom: 8px;
+    }
+    .social-links a {
+      font-size: 1.5rem;
+      margin-right: 18px;
+      color: #8f9c9c;
+      transition: 0.2s;
+    }
+    /* comments + newsletter */
+    .comment-section {
+      margin: 48px 0;
+      padding-top: 20px;
+    }
+    .comment-box {
+      background: white;
+      padding: 28px;
+      border-radius: 28px;
+      margin-top: 20px;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid #e0d9cd;
+      background: #fffdf9;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 14px;
+    }
+    .btn-submit {
+      background: #c9ad7a;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+    }
+    .newsletter-box {
+      background: #f4efe6;
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+    }
+    .footer {
+      margin-top: 60px;
+      padding: 40px 0 30px;
+      text-align: center;
+      border-top: 1px solid #e7dfd3;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 800px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+      .blog-layout {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .post-header-image {
+        height: 220px;
+      }
+    }
+    .comment-item {
+      background: #f8f5ef;
+      padding: 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    body.dark .comment-item {
+      background: #253333;
+    }
+    .hidden {
+      display: none;
+    }
+    a {
+      text-decoration: none;
+    }
+    .btn-read:hover, .category-tag:hover {
+      opacity: 0.8;
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Serene Journal</div>
+    <ul class="nav-links">
+      <li><a href="#" id="nav-home">Home</a></li>
+      <li><a href="#" id="nav-about">About</a></li>
+      <li><a href="#" id="nav-blog">Blog</a></li>
+      <li><a href="#" id="nav-contact">Contact</a></li>
+    </ul>
+    <button class="dark-toggle" id="darkModeToggle" aria-label="Dark mode"><i class="fas fa-moon"></i></button>
+  </nav>
+
+  <!-- DYNAMIC CONTENT AREA -->
+  <main id="app-root">
+    <!-- Homepage will be injected here -->
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Serene Journal — minimal stories, meaningful moments.</p>
+  </footer>
+</div>
+
+<script>
+  // ---------- DATA MODEL ----------
+  const postsData = [
+    {
+      id: 1,
+      title: "The art of slow mornings",
+      excerpt: "How waking up without rush transformed my creativity and peace.",
+      content: `<p>There’s a quiet magic in letting the morning unfold gently. Instead of reaching for your phone, you listen to birds, brew tea, and sit in stillness. Research shows that slow mornings reduce cortisol and boost focus. Over the past year, I've dedicated the first hour to reading or journaling, and the difference is profound. </p>
+      <h3>Why you should try it</h3>
+      <p>Slow mornings offer space for intention. You start the day on your terms, not in reaction to notifications. Try setting your alarm 20 minutes earlier and savoring a warm drink without rushing.</p>
+      <blockquote>“The quieter you become, the more you can hear.” — Ram Dass</blockquote>
+      <p>Even small rituals, like lighting a candle or stretching, can shift your entire day towards calm productivity. Embrace gentle rhythms.</p><img src="https://picsum.photos/id/20/800/400" style="width:100%; border-radius:28px; margin:20px 0;" alt="calm morning">`,
+      author: "Elara Chen",
+      date: "April 2, 2025",
+      readTime: "5 min read",
+      category: "Mindfulness",
+      headerImg: "https://picsum.photos/id/15/1200/500",
+      thumbImg: "https://picsum.photos/id/15/600/400"
+    },
+    {
+      id: 2,
+      title: "Finding depth in digital minimalism",
+      excerpt: "Decluttering your apps and reclaiming attention for what matters.",
+      content: `<p>Digital minimalism isn't about discarding technology—it's about using it with intention. I've reduced my phone screen time by 70% and rediscovered long-form reading. </p><p>By removing social apps and keeping only essential tools, the constant hum of distraction fades. Instead, I listen to full albums, walk without a purpose, and engage deeply with one task at a time.</p><blockquote>What you focus on grows. Choose wisely.</blockquote><p>Start by doing a 30-day digital declutter: remove any non-essential app, and notice how your mind slowly expands again.</p>`,
+      author: "Marcus Yeo",
+      date: "March 18, 2025",
+      readTime: "4 min read",
+      category: "Lifestyle",
+      headerImg: "https://picsum.photos/id/0/1200/500",
+      thumbImg: "https://picsum.photos/id/0/600/400"
+    },
+    {
+      id: 3,
+      title: "Nature as a creative co-conspirator",
+      excerpt: "How the woods and rivers inspire unexpected ideas.",
+      content: `<p>Today, I sat under an oak tree with a notebook. Two hours later, I had filled pages without trying. Nature doesn't force ideas, it invites them.</p><p>Studies show that walking in green spaces increases divergent thinking by 50%. If you feel stuck, leave your desk and watch the light shift through leaves.</p><img src="https://picsum.photos/id/96/800/400" style="width:100%; border-radius:28px;"><p>Return with a fresh perspective. The natural world is the ultimate editor—calm, wise, and endlessly patient.</p>`,
+      author: "Sofia Landry",
+      date: "March 5, 2025",
+      readTime: "3 min read",
+      category: "Creativity",
+      headerImg: "https://picsum.photos/id/104/1200/500",
+      thumbImg: "https://picsum.photos/id/104/600/400"
+    },
+    {
+      id: 4,
+      title: "Writing rituals for quiet souls",
+      excerpt: "Overcoming perfectionism and finding your authentic voice.",
+      content: `<p>Writing is less about talent and more about showing up with gentleness. My ritual: light a candle, set a timer for 20 minutes, and write without editing. The magic arrives after the third sentence. </p><p>Embrace 'shitty first drafts' — they are the raw clay of art. Over time, this practice builds confidence and voice. Let go of the inner critic and let words flow like water.</p>`,
+      author: "James Hart",
+      date: "Feb 20, 2025",
+      readTime: "6 min read",
+      category: "Writing",
+      headerImg: "https://picsum.photos/id/1/1200/500",
+      thumbImg: "https://picsum.photos/id/1/600/400"
+    }
+  ];
+
+  const categoriesList = ["Mindfulness", "Lifestyle", "Creativity", "Writing", "Wellness"];
+
+  // Helper: recent posts (latest 3)
+  function getRecentPosts(limit = 3) {
+    return [...postsData].reverse().slice(0, limit);
+  }
+
+  // Helper: render sidebar
+  function renderSidebar(currentPostId = null) {
+    const recent = getRecentPosts(3);
+    return `
+      <div class="sidebar-card">
+        <h4><i class="fas fa-search"></i> Search</h4>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Explore articles...">
+          <button id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <h4>📂 Categories</h4>
+        <div class="categories-cloud" id="sidebar-categories">
+          ${categoriesList.map(cat => `<span class="category-tag" data-category="${cat}">${cat}</span>`).join('')}
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <h4>🕯️ Recent Posts</h4>
+        <ul class="recent-list">
+          ${recent.map(post => `<li><a href="#" data-postid="${post.id}" class="post-link">${post.title}</a></li>`).join('')}
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h4>🌿 Connect</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-goodreads"></i></a>
+          <a href="#"><i class="fab fa-substack"></i></a>
+        </div>
+      </div>
+    `;
+  }
+
+  // Newsletter + comment section on post
+  function renderPostInteractions(commentsList, addCommentHandler) {
+    const commentsHtml = commentsList.map(c => `<div class="comment-item"><strong>${c.name}</strong> <small>${c.date}</small><p>${c.text}</p></div>`).join('');
+    return `
+      <div class="newsletter-box" style="margin-top: 40px;">
+        <h4>✨ Never miss a story</h4>
+        <p>Join the serene circle — weekly letters on mindfulness & creativity.</p>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <input type="email" id="newsletterEmail" placeholder="your@email.com" style="flex:1;">
+          <button class="btn-submit" id="subscribeBtn">Subscribe</button>
+        </div>
+        <p id="newsletterMsg" style="font-size:0.8rem; margin-top:10px;"></p>
+      </div>
+      <div class="comment-section">
+        <h3>💬 Join the conversation</h3>
+        <div class="comment-box" id="comment-box-area">
+          <div id="commentsList">${commentsHtml || '<p>Be the first to share your thoughts.</p>'}</div>
+          <input type="text" id="commentName" placeholder="Your name" style="margin-top:20px;">
+          <textarea id="commentText" rows="3" placeholder="Share your insight..."></textarea>
+          <button class="btn-submit" id="submitCommentBtn">Post comment</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // state comments per post
+  let commentsStorage = {};  // { postId: [{name, text, date}]}
+  function getComments(postId) {
+    if (!commentsStorage[postId]) commentsStorage[postId] = [];
+    return commentsStorage[postId];
+  }
+  function addComment(postId, name, text) {
+    if (!commentsStorage[postId]) commentsStorage[postId] = [];
+    commentsStorage[postId].push({ name: name.trim() || "Reader", text: text.trim(), date: new Date().toLocaleDateString() });
+  }
+
+  // Single Post View
+  function renderBlogPost(postId) {
+    const post = postsData.find(p => p.id == postId);
+    if (!post) return renderHomePage();
+    const comments = getComments(postId);
+    const content = `
+      <div class="blog-layout">
+        <article class="post-full">
+          <div class="post-header-image" style="background-image: url('${post.headerImg}'); background-size: cover;"></div>
+          <div class="category-badge">${post.category}</div>
+          <h1>${post.title}</h1>
+          <div class="author-date">
+            <span><i class="far fa-user"></i> ${post.author}</span>
+            <span><i class="far fa-calendar-alt"></i> ${post.date}</span>
+            <span><i class="far fa-clock"></i> ${post.readTime}</span>
+          </div>
+          <div class="post-body">${post.content}</div>
+          <div id="post-interactions">
+            <!-- dynamic comment & newsletter -->
+          </div>
+        </article>
+        <aside class="sidebar">
+          ${renderSidebar(postId)}
+        </aside>
+      </div>
+    `;
+    document.getElementById('app-root').innerHTML = content;
+
+    // attach interactions (comments & newsletter)
+    const interDiv = document.getElementById('post-interactions');
+    if (interDiv) {
+      const commentsList = getComments(postId);
+      interDiv.innerHTML = renderPostInteractions(commentsList, () => {});
+      const submitBtn = document.getElementById('submitCommentBtn');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const nameInp = document.getElementById('commentName');
+          const textInp = document.getElementById('commentText');
+          const nameVal = nameInp.value.trim() || "Anonymous";
+          const textVal = textInp.value.trim();
+          if (!textVal) return;
+          addComment(postId, nameVal, textVal);
+          renderBlogPost(postId); // refresh page with updated comments
+        });
+      }
+      // newsletter subscription
+      const subBtn = document.getElementById('subscribeBtn');
+      if (subBtn) {
+        subBtn.addEventListener('click', () => {
+          const email = document.getElementById('newsletterEmail').value;
+          const msg = document.getElementById('newsletterMsg');
+          if(email && email.includes('@')) msg.innerText = "✅ Thanks! You're subscribed (simulated).";
+          else msg.innerText = "🔁 Please enter a valid email.";
+        });
+      }
+    }
+
+    attachSidebarEvents();
+    attachPostLinkEvents();
+  }
+
+  // Homepage
+  function renderHomePage() {
+    const featuredPost = postsData[0];
+    const recentPosts = postsData.slice(1);
+    const homeHtml = `
+      <div>
+        <div class="featured">
+          <div class="featured-card">
+            <div class="featured-img" style="background-image: url('${featuredPost.thumbImg}'); background-size:cover;"></div>
+            <div class="featured-content">
+              <span class="category-badge">${featuredPost.category}</span>
+              <h2>${featuredPost.title}</h2>
+              <p>${featuredPost.excerpt}</p>
+              <a href="#" data-postid="${featuredPost.id}" class="btn-read post-link">Continue reading →</a>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">Recent stories</div>
+        <div class="posts-grid">
+          ${recentPosts.map(post => `
+            <div class="card">
+              <div class="card-img" style="background-image: url('${post.thumbImg}');"></div>
+              <div class="card-content">
+                <div class="category-badge">${post.category}</div>
+                <h3 class="post-title"><a href="#" data-postid="${post.id}" class="post-link">${post.title}</a></h3>
+                <div class="post-meta">${post.author} · ${post.date} · ${post.readTime}</div>
+                <p>${post.excerpt.substring(0, 90)}…</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="section-title">Explore categories</div>
+        <div class="categories-cloud" id="homepage-categories">
+          ${categoriesList.map(cat => `<span class="category-tag" data-category="${cat}">${cat}</span>`).join('')}
+        </div>
+        <div class="newsletter-box" style="margin: 40px 0;">
+          <h4>📬 Subscribe to the newsletter</h4>
+          <p>Get thoughtful essays monthly.</p>
+          <div style="display:flex; gap:10px; max-width:400px; margin:auto;">
+            <input type="email" id="homeNewsEmail" placeholder="your@email.com">
+            <button class="btn-submit" id="homeSubscribeBtn">Join</button>
+          </div>
+          <p id="homeMsg" style="margin-top:12px;"></p>
+        </div>
+      </div>
+    `;
+    document.getElementById('app-root').innerHTML = homeHtml;
+
+    document.getElementById('homeSubscribeBtn')?.addEventListener('click', () => {
+      const email = document.getElementById('homeNewsEmail').value;
+      const msgDiv = document.getElementById('homeMsg');
+      if(email && email.includes('@')) msgDiv.innerText = "✨ Subscribed! (demo)";
+      else msgDiv.innerText = "Valid email required.";
+    });
+    attachPostLinkEvents();
+    attachCategoryFilterEvents();
+  }
+
+  function attachPostLinkEvents() {
+    document.querySelectorAll('.post-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = link.getAttribute('data-postid');
+        if(id) renderBlogPost(parseInt(id));
+      });
+    });
+  }
+
+  function attachCategoryFilterEvents() {
+    document.querySelectorAll('.category-tag').forEach(tag => {
+      tag.addEventListener('click', (e) => {
+        const cat = tag.getAttribute('data-category');
+        const filtered = postsData.filter(p => p.category === cat);
+        if(filtered.length) {
+          // show simple category view
+          const content = `<div><div class="section-title">Articles on ${cat}</div><div class="posts-grid">
+            ${filtered.map(post => `<div class="card"><div class="card-img" style="background-image:url('${post.thumbImg}');"></div><div class="card-content"><div class="category-badge">${post.category}</div><h3 class="post-title"><a href="#" data-postid="${post.id}" class="post-link">${post.title}</a></h3><div class="post-meta">${post.author}</div></div></div>`).join('')}
+          </div><button id="backHomeBtn" class="btn-read" style="margin: 20px 0;">← Back to Home</button></div>`;
+          document.getElementById('app-root').innerHTML = content;
+          attachPostLinkEvents();
+          document.getElementById('backHomeBtn')?.addEventListener('click', () => renderHomePage());
+        }
+      });
+    });
+  }
+
+  function attachSidebarEvents() {
+    document.querySelectorAll('#sidebar-categories .category-tag').forEach(tag => {
+      tag.addEventListener('click', (e) => {
+        const cat = tag.getAttribute('data-category');
+        const filtered = postsData.filter(p => p.category === cat);
+        const content = `<div><div class="section-title">Category: ${cat}</div><div class="posts-grid">
+          ${filtered.map(post => `<div class="card"><div class="card-img" style="background-image:url('${post.thumbImg}');"></div><div class="card-content"><h3 class="post-title"><a href="#" data-postid="${post.id}" class="post-link">${post.title}</a></h3></div></div>`).join('')}
+        </div><button id="backHomeBtnSidebar" class="btn-read">← Back</button></div>`;
+        document.getElementById('app-root').innerHTML = content;
+        attachPostLinkEvents();
+        document.getElementById('backHomeBtnSidebar')?.addEventListener('click', () => renderHomePage());
+      });
+    });
+    const searchBtn = document.getElementById('searchBtn');
+    if(searchBtn){
+      searchBtn.addEventListener('click', () => {
+        const term = document.getElementById('searchInput').value.toLowerCase();
+        const matched = postsData.filter(p => p.title.toLowerCase().includes(term) || p.content.toLowerCase().includes(term));
+        const resultHtml = `<div><div class="section-title">🔍 Search results for "${term}"</div><div class="posts-grid">${matched.map(p => `<div class="card"><div class="card-img" style="background-image:url('${p.thumbImg}');"></div><div class="card-content"><h3><a href="#" data-postid="${p.id}" class="post-link">${p.title}</a></h3></div></div>`).join('')}</div><button id="backHomeSearch" class="btn-read">← Home</button></div>`;
+        document.getElementById('app-root').innerHTML = resultHtml;
+        attachPostLinkEvents();
+        document.getElementById('backHomeSearch')?.addEventListener('click', () => renderHomePage());
+      });
+    }
+  }
+
+  // navigation menu + dark mode
+  function setupNav() {
+    document.getElementById('nav-home').addEventListener('click', (e) => { e.preventDefault(); renderHomePage(); });
+    document.getElementById('nav-about').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('app-root').innerHTML = `<div style="text-align:center; padding:80px 20px;"><h1>About Serene Journal</h1><p style="max-width:600px; margin:auto;">We believe in slow stories, mindful reading, and elegant simplicity. Founded in 2024 as a quiet corner for contemplative souls.</p></div>`; });
+    document.getElementById('nav-blog').addEventListener('click', (e) => { e.preventDefault(); renderHomePage(); });
+    document.getElementById('nav-contact').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('app-root').innerHTML = `<div style="padding:60px 20px; text-align:center;"><h2>Contact</h2><p>hello@serenejournal.co</p><p>Let's share ideas over virtual tea.</p></div>`; });
+  }
+
+  // dark mode toggle
+  const darkToggle = document.getElementById('darkModeToggle');
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('sereneDarkMode', document.body.classList.contains('dark'));
+  });
+  if (localStorage.getItem('sereneDarkMode') === 'true') document.body.classList.add('dark');
+
+  // init homepage
+  renderHomePage();
+  setupNav();
+</script>
+</body>
+</html>
+```
